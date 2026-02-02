@@ -6,7 +6,7 @@
 创建「饭饭拼豆」(pindou.lol) Web 端拼豆图纸生成工具，让拼豆新手小白上传照片，通过 AI 风格化 + 精准色板匹配，生成可实际制作的拼豆图纸和 BOM 表。
 
 ## Current Phase
-Phase 5（准备开始）
+Phase 6（准备开始）
 
 ---
 
@@ -69,20 +69,22 @@ Phase 5（准备开始）
 - **Status:** complete
 
 ### Phase 5: 核心算法开发
-- [ ] Gemini API 集成（yunwu.ai 中转）
-- [ ] 图片像素化算法
-- [ ] CIEDE2000 色差匹配算法
-- [ ] BOM 表统计生成
-- [ ] 水印添加算法
-- **Status:** pending ⬅️ 下一步
+- [x] CIEDE2000 色差匹配算法（Lab 色彩空间、色差计算）
+- [x] 图片像素化算法（居中裁剪、缩放、色板匹配）
+- [x] Gemini API 集成（yunwu.ai 中转，可选）
+- [x] BOM 表统计生成（集成在像素化流程中）
+- [x] 水印添加算法（logo + 底部文字）
+- [x] 生成 API 端点（/api/generate）
+- [x] 前端生成流程整合
+- **Status:** complete
 
 ### Phase 6: 激活码系统
 - [ ] 激活码生成器
-- [ ] 激活码验证 API
-- [ ] 积分扣减逻辑
+- [ ] 激活码验证 API（已有 mock，需真实实现）
+- [ ] 积分扣减逻辑（已有 mock，需真实实现）
 - [ ] SQLite 数据库设置
 - [ ] 用户状态持久化
-- **Status:** pending
+- **Status:** pending ⬅️ 下一步
 
 ### Phase 7: 测试 & 部署
 - [ ] 功能测试（全流程）
