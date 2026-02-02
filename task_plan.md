@@ -6,7 +6,7 @@
 创建「饭饭拼豆」(pindou.lol) Web 端拼豆图纸生成工具，让拼豆新手小白上传照片，通过 AI 风格化 + 精准色板匹配，生成可实际制作的拼豆图纸和 BOM 表。
 
 ## Current Phase
-Phase 7（准备开始）
+Phase 8（准备开始）- 或部署上线
 
 ---
 
@@ -88,12 +88,13 @@ Phase 7（准备开始）
 - **Status:** complete
 
 ### Phase 7: 测试 & 部署
-- [ ] 功能测试（全流程）
-- [ ] 移动端适配测试
-- [ ] 部署到 Vercel
-- [ ] 域名 pindou.lol 配置
-- [ ] 飞书 Webhook 告警配置
-- **Status:** pending ⬅️ 下一步
+- [x] Vercel 部署配置（vercel.json, next.config.ts）
+- [x] 统一存储层（支持 SQLite/内存自动切换）
+- [x] 环境变量配置（PRESET_CODES, GEMINI_API_KEY）
+- [x] 部署文档（DEPLOY.md）
+- [ ] 部署到 Vercel（需用户操作）
+- [ ] 域名 pindou.lol 配置（需用户操作）
+- **Status:** 配置完成，待部署
 
 ### Phase 8: 上线运营
 - [ ] 准备小红书笔记素材
