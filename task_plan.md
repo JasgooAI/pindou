@@ -6,7 +6,7 @@
 创建「饭饭拼豆」(pindou.lol) Web 端拼豆图纸生成工具，让拼豆新手小白上传照片，通过 AI 风格化 + 精准色板匹配，生成可实际制作的拼豆图纸和 BOM 表。
 
 ## Current Phase
-Phase 3（准备开始）
+Phase 4（准备开始）
 
 ---
 
@@ -46,12 +46,13 @@ Phase 3（准备开始）
 - **Status:** complete
 
 ### Phase 3: 项目初始化
-- [ ] 初始化 Next.js 项目
-- [ ] 配置 TypeScript + Tailwind CSS
-- [ ] 搭建目录结构
-- [ ] 配置 ESLint + Prettier
-- [ ] 初始化 Git 仓库
-- **Status:** pending ⬅️ 下一步
+- [x] 初始化 Next.js 项目（Next.js 16 + React 19）
+- [x] 配置 TypeScript + Tailwind CSS 4
+- [x] 搭建目录结构（components/lib/types/hooks/data）
+- [x] 配置 ESLint + Prettier
+- [x] 初始化 Git 仓库（首次提交完成）
+- [x] 色板数据移入 public 目录
+- **Status:** complete
 
 ### Phase 4: UI 组件开发
 - [ ] 激活码入口页
@@ -63,7 +64,7 @@ Phase 3（准备开始）
 - [ ] 生成按钮 + Loading 状态
 - [ ] 结果页（图纸预览 + BOM 表）
 - [ ] 下载功能（带水印）
-- **Status:** pending
+- **Status:** pending ⬅️ 下一步
 
 ### Phase 5: 核心算法开发
 - [ ] Gemini API 集成（yunwu.ai 中转）

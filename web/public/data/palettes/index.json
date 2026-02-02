@@ -1,0 +1,73 @@
+{
+  "version": "1.0.0",
+  "lastUpdated": "2026-02-02",
+  "totalBrands": 6,
+  "palettes": [
+    {
+      "brand": "MARD",
+      "variants": [
+        "全色",
+        "24色",
+        "48色",
+        "72色",
+        "96色",
+        "120色",
+        "144色"
+      ],
+      "files": [
+        "mard.json",
+        "mard-24.json",
+        "mard-48.json",
+        "mard-72.json",
+        "mard-96.json",
+        "mard-120.json",
+        "mard-144.json"
+      ]
+    },
+    {
+      "brand": "COCO",
+      "variants": [
+        "全色"
+      ],
+      "files": [
+        "coco.json"
+      ]
+    },
+    {
+      "brand": "漫漫",
+      "variants": [
+        "全色"
+      ],
+      "files": [
+        "漫漫.json"
+      ]
+    },
+    {
+      "brand": "盼盼",
+      "variants": [
+        "全色"
+      ],
+      "files": [
+        "盼盼.json"
+      ]
+    },
+    {
+      "brand": "咪小窝",
+      "variants": [
+        "全色"
+      ],
+      "files": [
+        "咪小窝.json"
+      ]
+    },
+    {
+      "brand": "DMC",
+      "variants": [
+        "全色"
+      ],
+      "files": [
+        "dmc.json"
+      ]
+    }
+  ]
+}
