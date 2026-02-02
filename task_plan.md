@@ -6,7 +6,7 @@
 创建「饭饭拼豆」(pindou.lol) Web 端拼豆图纸生成工具，让拼豆新手小白上传照片，通过 AI 风格化 + 精准色板匹配，生成可实际制作的拼豆图纸和 BOM 表。
 
 ## Current Phase
-Phase 4（准备开始）
+Phase 5（准备开始）
 
 ---
 
@@ -55,16 +55,18 @@ Phase 4（准备开始）
 - **Status:** complete
 
 ### Phase 4: UI 组件开发
-- [ ] 激活码入口页
-- [ ] 主工作台布局（响应式）
-- [ ] 图片上传组件
-- [ ] 场景模板选择器（带尺寸示意图）
-- [ ] 网格尺寸选择器
-- [ ] 色板选择器
-- [ ] 生成按钮 + Loading 状态
-- [ ] 结果页（图纸预览 + BOM 表）
-- [ ] 下载功能（带水印）
-- **Status:** pending ⬅️ 下一步
+- [x] 激活码入口页（ActivationEntry）
+- [x] 主工作台布局（Workspace，响应式）
+- [x] 图片上传组件（ImageUploader，支持拖拽）
+- [x] 场景模板选择器（SceneSelector）
+- [x] 网格尺寸选择器（GridSizeSelector，带示意图）
+- [x] 色板选择器（PaletteSelector，品牌+规格联动）
+- [x] 生成按钮 + Loading 状态（GenerateButton）
+- [x] 结果页（ResultView，图纸预览 + BOM 表）
+- [x] 下载功能（暂无水印，Phase 5 实现）
+- [x] 用户状态管理（UserContext）
+- [x] 激活码验证 API（mock 数据）
+- **Status:** complete
 
 ### Phase 5: 核心算法开发
 - [ ] Gemini API 集成（yunwu.ai 中转）
@@ -72,7 +74,7 @@ Phase 4（准备开始）
 - [ ] CIEDE2000 色差匹配算法
 - [ ] BOM 表统计生成
 - [ ] 水印添加算法
-- **Status:** pending
+- **Status:** pending ⬅️ 下一步
 
 ### Phase 6: 激活码系统
 - [ ] 激活码生成器
