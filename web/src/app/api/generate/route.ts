@@ -1,11 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-
-// Mock 用户数据（Phase 6 时替换为数据库）
-const MOCK_USERS: Record<string, { credits: number; isVip: boolean }> = {
-  'PINDOU-TEST-0001': { credits: 5, isVip: false },
-  'PINDOU-TEST-0002': { credits: 10, isVip: true },
-  'PINDOU-DEMO-1234': { credits: 3, isVip: false },
-};
+import { getUserByCode, deductCreditsAndRecord } from '@/lib/db';
 
 /**
  * POST /api/generate
@@ -13,7 +7,7 @@ const MOCK_USERS: Record<string, { credits: number; isVip: boolean }> = {
  * 服务端职责：
  * 1. 验证用户和积分
  * 2. 调用 Gemini API 进行风格化（可选）
- * 3. 扣除积分
+ * 3. 扣除积分并记录
  *
  * 客户端职责：
  * 1. 像素化处理（需要 Canvas）
@@ -33,7 +27,9 @@ export async function POST(request: NextRequest) {
     }
 
     const code = authHeader.slice(7);
-    const user = MOCK_USERS[code];
+
+    // 从数据库查询用户
+    const user = getUserByCode(code);
 
     if (!user) {
       return NextResponse.json(
@@ -90,8 +86,26 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    // 扣除积分
-    user.credits -= 1;
+    // 扣除积分并记录生成
+    const totalBeads = gridSize * gridSize;
+    let remainingCredits: number;
+
+    try {
+      remainingCredits = deductCreditsAndRecord(
+        code,
+        scene,
+        gridSize,
+        palette.brand,
+        palette.variant,
+        totalBeads
+      );
+    } catch (error) {
+      console.error('扣减积分失败:', error);
+      return NextResponse.json(
+        { success: false, error: 'INSUFFICIENT_CREDITS', message: '积分不足' },
+        { status: 402 }
+      );
+    }
 
     // 返回处理后的图片（客户端进行像素化）
     return NextResponse.json({
@@ -100,7 +114,7 @@ export async function POST(request: NextRequest) {
         processedImage,
         useAI: useAI && !!process.env.GEMINI_API_KEY,
       },
-      remainingCredits: user.credits,
+      remainingCredits,
     });
   } catch (error) {
     console.error('生成失败:', error);

@@ -42,3 +42,10 @@ Thumbs.db
 # Temporary
 *.tmp
 *.temp
+
+# Database
+web/data/*.db
+web/data/*.db-wal
+web/data/*.db-shm
+*.sqlite
+*.sqlite3
