@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getUserByCode, createUser } from '@/lib/db';
+import { getUserByCode, createUser } from '@/lib/storage';
 
 // 激活码格式正则
 const CODE_PATTERN = /^PINDOU-[A-Z0-9]{4}-[A-Z0-9]{4}$/;

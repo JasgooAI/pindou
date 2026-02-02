@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getUserByCode, getUserGenerations } from '@/lib/db';
+import { getUserByCode, getUserGenerations } from '@/lib/storage';
 
 /**
  * GET /api/user

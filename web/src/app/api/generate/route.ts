@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { getUserByCode, deductCreditsAndRecord } from '@/lib/db';
+import { getUserByCode, deductCreditsAndRecord } from '@/lib/storage';
 
 /**
  * POST /api/generate
