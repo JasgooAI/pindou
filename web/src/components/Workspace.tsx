@@ -10,10 +10,11 @@ import { PaletteSelector } from '@/components/palette/PaletteSelector';
 import { GenerateButton } from '@/components/workspace/GenerateButton';
 import { ResultView } from '@/components/result/ResultView';
 import { SCENE_CONFIGS } from '@/lib/constants';
+import { generatePattern } from '@/lib/generate';
 import type { Scene, GridSize, GenerateResult } from '@/types';
 
 export function Workspace() {
-  const { user, code } = useUser();
+  const { user, code, updateCredits } = useUser();
 
   // 工作状态
   const [uploadedImage, setUploadedImage] = useState<string | null>(null);
@@ -24,7 +25,9 @@ export function Workspace() {
 
   // 生成状态
   const [isGenerating, setIsGenerating] = useState(false);
+  const [generateStatus, setGenerateStatus] = useState<string>('');
   const [result, setResult] = useState<GenerateResult | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
   // 处理场景选择（自动填充推荐参数）
   const handleSceneChange = (scene: Scene) => {
@@ -37,31 +40,34 @@ export function Workspace() {
 
   // 处理生成
   const handleGenerate = async () => {
-    if (!uploadedImage || !user || user.credits <= 0) return;
+    if (!uploadedImage || !user || user.credits <= 0 || !code) return;
 
     setIsGenerating(true);
+    setError(null);
 
     try {
-      // TODO: Phase 5 时实现真实 API 调用
-      // 模拟生成过程
-      await new Promise((resolve) => setTimeout(resolve, 2000));
+      const { result: genResult, remainingCredits } = await generatePattern(
+        {
+          image: uploadedImage,
+          scene: selectedScene,
+          gridSize,
+          paletteBrand,
+          paletteVariant,
+          useAI: false, // MVP 暂不启用 AI
+          isVip: user.isVip,
+        },
+        code,
+        (step) => setGenerateStatus(step)
+      );
 
-      // 模拟结果
-      setResult({
-        pixelImage: uploadedImage, // 暂时使用原图
-        bom: [
-          { id: 'M01', name: '正白', hex: '#FFFFFF', count: 120 },
-          { id: 'M02', name: '正黑', hex: '#000000', count: 85 },
-          { id: 'M15', name: '粉红', hex: '#FFB6C1', count: 156 },
-          { id: 'M23', name: '天蓝', hex: '#87CEEB', count: 98 },
-          { id: 'M45', name: '橙黄', hex: '#FFA500', count: 67 },
-        ],
-        totalCount: gridSize * gridSize,
-      });
-    } catch (error) {
-      console.error('生成失败:', error);
+      setResult(genResult);
+      updateCredits(remainingCredits);
+    } catch (err) {
+      console.error('生成失败:', err);
+      setError(err instanceof Error ? err.message : '生成失败，请重试');
     } finally {
       setIsGenerating(false);
+      setGenerateStatus('');
     }
   };
 
@@ -124,10 +130,18 @@ export function Workspace() {
               />
             </div>
 
+            {/* 错误提示 */}
+            {error && (
+              <div className="bg-red-50 border border-red-200 rounded-lg p-3">
+                <p className="text-sm text-red-600">{error}</p>
+              </div>
+            )}
+
             {/* 生成按钮 */}
             <GenerateButton
               disabled={!uploadedImage || (user?.credits ?? 0) <= 0}
               isLoading={isGenerating}
+              loadingText={generateStatus}
               credits={user?.credits ?? 0}
               onClick={handleGenerate}
             />

@@ -5,13 +5,14 @@ import { Button } from '@/components/ui';
 interface GenerateButtonProps {
   disabled: boolean;
   isLoading: boolean;
+  loadingText?: string;
   credits: number;
   onClick: () => void;
 }
 
-export function GenerateButton({ disabled, isLoading, credits, onClick }: GenerateButtonProps) {
+export function GenerateButton({ disabled, isLoading, loadingText, credits, onClick }: GenerateButtonProps) {
   const getButtonText = () => {
-    if (isLoading) return '生成中...';
+    if (isLoading) return loadingText || '生成中...';
     if (credits <= 0) return '积分不足';
     return '生成图纸';
   };
